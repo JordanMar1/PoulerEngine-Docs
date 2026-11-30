@@ -1,0 +1,752 @@
+
+/* =========================
+   POULER ENGINE - THEME
+========================= */
+
+:root {
+    --bg: #0b0f19;
+    --bg-secondary: #111827;
+    --bg-card: #151c2b;
+    --bg-code: #090d15;
+
+    --border: #263247;
+    --text: #e5e7eb;
+    --text-muted: #9ca3af;
+
+    --accent: #ef4444;
+    --accent-hover: #f87171;
+    --accent-dark: #dc2626;
+
+    --radius: 12px;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 260px;
+    height: 100vh;
+
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+
+    padding: 20px;
+    overflow-y: auto;
+
+    transition: transform 0.3s ease;
+    z-index: 999;
+}
+
+/* Sidebar cachée */
+
+#sidebar.collapsed {
+    transform: translateX(-100%);
+}
+
+/* Header */
+
+.sidebar-header {
+    margin-top: 45px;
+    margin-bottom: 30px;
+}
+
+.sidebar-header h2 {
+    color: var(--accent);
+    font-size: 1.4rem;
+    white-space: nowrap;
+    letter-spacing: 1px;
+}
+
+/* Navigation */
+
+#sidebar ul {
+    list-style: none;
+}
+
+#sidebar li {
+    margin-bottom: 6px;
+}
+
+#sidebar a {
+    display: block;
+
+    padding: 11px 14px;
+    border-radius: 8px;
+
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+}
+
+#sidebar a:hover {
+    color: white;
+    background: rgba(239, 68, 68, 0.10);
+    transform: translateX(3px);
+}
+
+/* =========================
+   SIDEBAR TOGGLE
+========================= */
+
+#toggleSidebar {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+
+    width: 42px;
+    height: 42px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: white;
+    font-size: 22px;
+
+    cursor: pointer;
+    z-index: 1001;
+
+    transition: 0.2s ease;
+}
+
+#toggleSidebar:hover {
+    background: #1e293b;
+    border-color: var(--accent);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+#content {
+    margin-left: 260px;
+    padding: 80px 60px;
+
+    max-width: 1200px;
+
+    transition: margin-left 0.3s ease;
+}
+
+/* Quand la sidebar est cachée */
+
+body:has(#sidebar.collapsed) #content {
+    margin-left: 75px;
+}
+
+/* =========================
+   TITLES
+========================= */
+
+h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 20px;
+
+    color: white;
+    letter-spacing: -1px;
+}
+
+h1::after {
+    content: "";
+    display: block;
+
+    width: 70px;
+    height: 4px;
+
+    margin-top: 18px;
+
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+h2 {
+    font-size: 1.7rem;
+    color: var(--accent);
+
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 1.25rem;
+    color: white;
+
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+h4 {
+    font-size: 1rem;
+    color: var(--text-muted);
+
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+p {
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+ul {
+    padding-left: 25px;
+    margin-bottom: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+    color: var(--text-muted);
+}
+
+li::marker {
+    color: var(--accent);
+}
+
+strong {
+    color: white;
+}
+
+a {
+    color: var(--accent);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+section {
+    background: var(--bg-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 30px;
+    margin: 30px 0;
+
+    transition: border-color 0.2s ease;
+}
+
+section:hover {
+    border-color: rgba(239, 68, 68, 0.4);
+}
+
+section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+/* =========================
+   SEPARATOR
+========================= */
+
+hr {
+    border: none;
+    height: 1px;
+
+    background: var(--border);
+    margin: 35px 0;
+}
+
+/* =========================
+   CODE BLOCKS
+========================= */
+
+pre {
+    background: var(--bg-code);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 18px 22px;
+    margin: 15px 0 25px;
+
+    overflow-x: auto;
+
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.15);
+}
+
+code {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+    font-size: 0.9rem;
+    color: #fca5a5;
+}
+
+pre code {
+    color: #d1d5db;
+    line-height: 1.8;
+}
+
+/* =========================
+   LANGUAGE SELECTOR
+========================= */
+
+.language-selector {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+
+    z-index: 1000;
+}
+
+/* Boutons */
+
+.language-selector button {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: white;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.language-selector button:hover {
+    background: #1e293b;
+    border-color: var(--accent);
+}
+
+/* Bouton principal */
+
+.language-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 14px;
+}
+
+.language-toggle img {
+    width: 24px;
+    height: 18px;
+
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.arrow {
+    transition: transform 0.2s ease;
+}
+
+/* Dropdown */
+
+.language-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+
+    width: 160px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 5px;
+
+    display: none;
+    overflow: hidden;
+}
+
+.language-dropdown.open {
+    display: block;
+}
+
+/* Options */
+
+.language-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 10px;
+
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    color: white;
+    cursor: pointer;
+    text-align: left;
+}
+
+.language-option:hover {
+    background: rgba(239, 68, 68, 0.10);
+}
+
+.language-option img {
+    width: 24px;
+    height: 18px;
+
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+/* =========================
+   REQUIREMENTS GRID
+========================= */
+
+.requirements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.requirement-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    padding: 20px;
+
+    transition: 0.2s ease;
+}
+
+.requirement-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.requirement-card h3 {
+    color: var(--accent);
+    margin-top: 0;
+}
+
+.requirement-card p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+}
+
+/* =========================
+   VERSION BADGE
+========================= */
+
+.version-badge {
+    display: inline-block;
+
+    padding: 5px 12px;
+    margin-bottom: 20px;
+
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 20px;
+
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+}
+
+/* =========================
+   SELECTION
+========================= */
+
+::selection {
+    background: var(--accent-dark);
+    color: white;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    #content {
+        margin-left: 75px;
+        padding: 80px 30px;
+    }
+
+    body:has(#sidebar.collapsed) #content {
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    #content {
+        padding: 85px 18px 40px;
+        margin-left: 0;
+    }
+
+    body:has(#sidebar.collapsed) #content {
+        margin-left: 0;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    .language-selector {
+        top: 15px;
+        right: 15px;
+    }
+
+    pre {
+        padding: 14px;
+    }
+}
+
+
+/* =========================
+   BUTTONS - RED THEME
+========================= */
+
+/* Base buttons */
+
+button {
+    font-family: inherit;
+    font-weight: 500;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* General button style */
+
+.button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 11px 18px;
+
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 10px;
+
+    color: #fca5a5;
+    text-decoration: none;
+
+    cursor: pointer;
+}
+
+/* Hover */
+
+.button:hover,
+.btn:hover {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: var(--accent);
+
+    color: white;
+
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.12);
+}
+
+/* Active */
+
+.button:active,
+.btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Focus */
+
+button:focus-visible,
+.button:focus-visible,
+.btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Primary button */
+
+.btn-primary {
+    background: var(--accent-dark);
+    border: 1px solid var(--accent-dark);
+
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent-hover);
+
+    box-shadow: 0 4px 18px rgba(239, 68, 68, 0.25);
+}
+
+/* Secondary button */
+
+.btn-secondary {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+
+    color: var(--text);
+}
+
+.btn-secondary:hover {
+    background: rgba(239, 68, 68, 0.08);
+    border-color: var(--accent);
+
+    color: white;
+}
+
+/* Disabled */
+
+button:disabled,
+.button:disabled,
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+
+    transform: none;
+    box-shadow: none;
+}
+
+/* =========================
+   LANGUAGE BUTTON
+========================= */
+
+.language-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    color: white;
+}
+
+.language-toggle:hover {
+    border-color: var(--accent);
+    background: rgba(239, 68, 68, 0.08);
+}
+
+.language-toggle:active {
+    transform: scale(0.97);
+}
+
+/* Language dropdown options */
+
+.language-option {
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.language-option:hover {
+    background: rgba(239, 68, 68, 0.12);
+    color: white;
+}
+
+/* =========================
+   SIDEBAR TOGGLE BUTTON
+========================= */
+
+#toggleSidebar {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: white;
+}
+
+#toggleSidebar:hover {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: var(--accent);
+
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.1);
+}
+
+#toggleSidebar:active {
+    transform: scale(0.95);
+}
+
+/* =========================
+   SIDEBAR SUBNAV
+========================= */
+
+#sidebar .subnav {
+    list-style: none;
+    padding-left: 15px;
+    margin-top: 5px;
+    margin-bottom: 12px;
+}
+
+#sidebar .subnav li {
+    margin-bottom: 3px;
+}
+
+#sidebar .subnav a {
+    display: block;
+
+    padding: 7px 12px;
+
+    font-size: 0.9rem;
+    color: var(--text-muted);
+
+    border-left: 2px solid var(--border);
+    border-radius: 0;
+
+    transition: 0.2s ease;
+}
+
+#sidebar .subnav a:hover {
+    color: white;
+    background: rgba(239, 68, 68, 0.08);
+
+    border-left-color: var(--accent);
+    transform: translateX(3px);
+}

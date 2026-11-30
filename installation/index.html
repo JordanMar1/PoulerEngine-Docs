@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Installation de SFML 3 et FFmpeg pour POULER ENGINE">
+    <title>POULER ENGINE - Installation</title>
+
+    <link rel="icon" type="image/png" href="../assets/icon.png">
+    <link rel="stylesheet" href="../index.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <div id="sidebar-container"></div>
+
+        <main id="content">
+
+            <!-- Sélecteur de langue -->
+            <div class="language-selector">
+
+                <button id="languageToggle" class="language-toggle">
+                    <img src="https://flagcdn.com/fr.svg" alt="" id="currentFlag">
+                    <span id="currentLanguage">Français</span>
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <div id="languageDropdown" class="language-dropdown">
+                    <button onclick="setLanguage('fr')" class="language-option">
+                        <img src="https://flagcdn.com/fr.svg" alt="Drapeau français">
+                        Français
+                    </button>
+
+                    <button onclick="setLanguage('en')" class="language-option">
+                        <img src="https://flagcdn.com/gb.svg" alt="Drapeau britannique">
+                        English
+                    </button>
+                </div>
+
+            </div>
+
+            <h1 id="title">Installation des dépendances</h1>
+
+            <p id="description">
+                POULER ENGINE repose sur SFML 3 pour le rendu graphique
+                et FFmpeg pour la gestion des vidéos (crédits). Les installations
+                présentées ci-dessous couvrent Linux, Windows et macOS.
+            </p>
+
+            <hr>
+
+            <section id="requirements">
+                <h2>Prérequis</h2>
+
+                <p>Les outils suivants sont nécessaires :</p>
+
+                <ul>
+                    <li>Un compilateur compatible avec C++20</li>
+                    <li>CMake 3.14 ou supérieur pour une compilation depuis les sources</li>
+                    <li>Git, recommandé pour récupérer les projets et dépendances</li>
+                </ul>
+            </section>
+
+            <hr>
+
+            <section id="linux">
+                <h2>Linux</h2>
+
+                <h3>SFML 3</h3>
+
+                <p>
+                    SFML est disponible dans les dépôts de plusieurs distributions.
+                    La version proposée dépend cependant de la distribution utilisée.
+                </p>
+
+                <h4>Arch Linux</h4>
+
+                <pre><code>sudo pacman -S sfml</code></pre>
+
+                <h4>Ubuntu / Debian</h4>
+
+                <pre><code>sudo apt update
+sudo apt install libsfml-dev</code></pre>
+
+                <p>
+                    La version installée peut être vérifiée avec :
+                </p>
+
+                <pre><code>pkg-config --modversion sfml-all</code></pre>
+
+                <p>
+                    Si SFML 3 n'est pas disponible dans les dépôts,
+                    une installation depuis les sources reste possible.
+                </p>
+
+                <h3>FFmpeg</h3>
+
+                <p>
+                    FFmpeg est également disponible dans les dépôts
+                    des principales distributions Linux.
+                </p>
+
+                <h4>Arch Linux</h4>
+
+                <pre><code>sudo pacman -S ffmpeg</code></pre>
+
+                <h4>Ubuntu / Debian</h4>
+
+                <pre><code>sudo apt update
+sudo apt install ffmpeg</code></pre>
+
+                <h4>Fedora</h4>
+
+                <pre><code>sudo dnf install ffmpeg</code></pre>
+
+            </section>
+
+            <hr>
+
+            <section id="windows">
+                <h2>Windows</h2>
+
+                <h3>SFML 3</h3>
+
+                <p>
+                    vcpkg permet d'installer SFML et de gérer ses dépendances.
+                    Il s'intègre également à CMake pour simplifier la configuration
+                    du projet.
+                </p>
+
+                <p>Installation de vcpkg :</p>
+
+                <pre><code>git clone https://github.com/microsoft/vcpkg.git
+cd vcpkg
+bootstrap-vcpkg.bat</code></pre>
+
+                <p>Installation de SFML :</p>
+
+                <pre><code>vcpkg install sfml</code></pre>
+
+                <p>
+                    Le toolchain vcpkg doit ensuite être utilisé lors
+                    de la configuration de CMake afin de retrouver
+                    les bibliothèques installées.
+                </p>
+
+                <h3>FFmpeg</h3>
+
+                <p>
+                    FFmpeg peut être installé avec WinGet depuis
+                    un terminal Windows :
+                </p>
+
+                <pre><code>winget install Gyan.FFmpeg</code></pre>
+
+                <p>
+                    Si la commande n'est pas reconnue, une vérification
+                    du PATH peut être nécessaire. Un redémarrage du terminal
+                    permet également de prendre en compte les modifications.
+                </p>
+
+            </section>
+
+            <hr>
+
+            <section id="macos">
+                <h2>macOS</h2>
+
+                <p>
+                    Homebrew permet d'installer SFML et FFmpeg
+                    sur macOS.
+                </p>
+
+                <h3>SFML 3</h3>
+
+                <pre><code>brew install sfml</code></pre>
+
+                <h3>FFmpeg</h3>
+
+                <pre><code>brew install ffmpeg</code></pre>
+
+            </section>
+
+            <hr>
+
+            <section id="verification">
+                <h2>Vérification</h2>
+
+                <h3>SFML</h3>
+
+                <p>
+                    Une fois l'installation terminée, la configuration CMake
+                    doit pouvoir retrouver SFML. Une compilation de test permet
+                    de vérifier que la bibliothèque est correctement intégrée.
+                </p>
+
+                <h3>FFmpeg</h3>
+
+                <p>
+                    La commande suivante permet de vérifier que FFmpeg
+                    est accessible depuis le terminal :
+                </p>
+
+                <pre><code>ffmpeg -version</code></pre>
+
+                <p>
+                    Les informations de version doivent s'afficher
+                    si l'installation est correctement configurée.
+                </p>
+
+            </section>
+            <section id="Installation">
+                <h2>Installation</h2>
+
+                <h3>GitHub</h3>
+
+                <p>
+                    Une fois l'installation des outils terminée, vous récupérer les fichiers sur github via cette commande.
+                </p>
+                <pre><code>git clone https://github.com/JordanMar1/POULER-ENGINE-V2.git</code></pre>
+                <p>
+                    Si git n'est pas installé vous pouvez directement télécharger le zip ci-dessous.
+                </p>
+                <a
+                    href="https://github.com/JordanMar1/POULER-ENGINE-V2/archive/refs/heads/main.zip"
+                    class="btn btn-primary"
+                    download
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                         viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <path d="m7 10 5 5 5-5"/>
+                        <path d="M12 15V3"/>
+                    </svg>
+                    Télécharger POULER ENGINE
+                </a>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../lang.js"></script>
+    <script src="../sidebar.js"></script>
+
+</body>
+</html>

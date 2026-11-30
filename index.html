@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="POULER ENGINE Modding Tutorial">
+    <title>POULER ENGINE - Modding</title>
+
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="layout">
+        <div id="sidebar-container"></div>
+        <main id="content">
+            <div class="language-selector">
+
+                <button id="languageToggle" class="language-toggle">
+                    <img src="https://flagcdn.com/fr.svg" alt="" id="currentFlag">
+                    <span id="currentLanguage">Français</span>
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <div id="languageDropdown" class="language-dropdown">
+                    <button onclick="setLanguage('fr')" class="language-option">
+                        <img src="https://flagcdn.com/fr.svg" alt="Drapeau français">
+                        Français
+                    </button>
+
+                    <button onclick="setLanguage('en')" class="language-option">
+                        <img src="https://flagcdn.com/gb.svg" alt="Drapeau britannique">
+                        English
+                    </button>
+                </div>
+
+            </div>
+            <h1 id="title">Tutoriel de modding POULER ENGINE</h1>
+
+            <p id="description">
+                Bienvenue dans le guide de modding de POULER ENGINE.
+            </p>
+
+        </main>
+
+    </div>
+    <script src="lang.js"></script>
+    <script src="sidebar.js"></script>
+
+</body>
+</html>
