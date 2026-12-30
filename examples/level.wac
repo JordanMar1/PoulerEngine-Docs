@@ -1,0 +1,30 @@
+#map:
+:name:Mon niveau:
+:id:1:
+:stair_size:5.0:
+:MAX_SU:2:
+:type:1:
+:content:
+WWWWWWWWWWWWWWWWWWWW
+W                  W
+W  S               W
+W                  W
+W            c     W
+W                  W
+W                  W
+WWWWWWWWWWWWWWWWWWWW:
+:end:
+:heatmap:
+00000000000000000000
+00000000000000000000
+00000000000000000000
+00000000000000000000
+00000000000000000000
+00000000000000000000
+00000000000000000000
+00000000000000000000:
+:end:
+:music:assets/sounds/menu.ogg:
+:skybox:l:0-7:assets/maps/skybox.jpg:d:
+:floor:l:0-7:assets/maps/floor.jpg:d:
+:type:default:

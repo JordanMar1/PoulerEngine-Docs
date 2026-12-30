@@ -1,0 +1,4 @@
+#wall:
+:char:W:
+:texture:assets/walls/wall.jpg:
+:default:true:

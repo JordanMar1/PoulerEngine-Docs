@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Création du menu dans le pouler engine">
+    <title>POULER ENGINE - Création du menu</title>
+
+    <link rel="icon" type="image/png" href="../assets/icon.png">
+    <link rel="stylesheet" href="../index.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <div id="sidebar-container"></div>
+
+        <main id="content">
+            <div class="language-selector">
+
+                <button id="languageToggle" class="language-toggle">
+                    <img src="https://flagcdn.com/fr.svg" alt="" id="currentFlag">
+                    <span id="currentLanguage">Français</span>
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <div id="languageDropdown" class="language-dropdown">
+                    <button onclick="setLanguage('fr')" class="language-option">
+                        <img src="https://flagcdn.com/fr.svg" alt="Drapeau français">
+                        Français
+                    </button>
+
+                    <button onclick="setLanguage('en')" class="language-option">
+                        <img src="https://flagcdn.com/gb.svg" alt="Drapeau britannique">
+                        English
+                    </button>
+                </div>
+
+            </div>
+
+            <h1 id="title">Création du Menu</h1>
+
+            <p>Vous avez désormais un fichier avec les <a href="../essentials/index.html">essentiels</a> pour la compilation du moteur en bonne et dûe forme, nous allons procéder a la création du menu de vore premier jeu</p>
+            <hr>
+
+            <section id="music">
+                <h2>1. Musiques</h2>
+
+                <p>Commençons par créer Ajouter une musique :</p>
+
+                <ul>
+                    <li>Reprenez le fichier que vous avez crée auparavant</li>
+                    <li>Allez sur une nouvelle ligne de la section <code>#menu</code></li>
+                    <li>ajoutez ensuite <code>:music:</code> suivi du chemin relatif vers votre musique (préférablement en OGG ou WAV)</li>
+                    <li>fermez la ligne avec <code>:</code>.</li>
+                </ul>
+                <p> Vous pouvez également ajouter des musiques au menus secondaires pour cela il faudra remplacer <code>:music:</code> par:</p>
+                <ul>
+                    <li><code>:options_music:</code></li>
+                    <li><code>:level_select_music:</code></li>
+                    <li><code>:weapon_select_music:</code></li>
+                </ul>
+                <p>Attention le remplacement ne se fait que sur <strong>un seul</strong> menu. Il faudra répéter l'operation pour chaque menu.</p>
+            </section>
+
+            <section id="background">
+                <h2>2. Images de fond</h2>
+
+                <p>Ajoutons des fonds aux différents menus :</p>
+
+                <ul>
+                    <li>Reprenez encore le fichier que vous avez crée auparavant</li>
+                    <li>Allez sur une nouvelle ligne de la section <code>#menu</code></li>
+                    <li>ajoutez ensuite <code>:background:</code> suivi du chemin relatif vers votre image de fond</li>
+                    <li>fermez la ligne avec <code>:</code>.</li>
+                </ul>
+                <p> Vous pouvez également ajouter des images de fond au menus secondaires pour cela il faudra remplacer <code>:background:</code> par:</p>
+                <ul>
+                    <li><code>:options:</code></li>
+                    <li><code>:level_select:</code></li>
+                    <li><code>:weapon_select:</code></li>
+                </ul>
+                <p>Attention le remplacement ne se fait que sur <strong>un seul</strong> menu. Il faudra répéter l'operation pour chaque menu.</p>
+            </section>
+            <section id="font">
+                <h2>3. Polices d'écriture</h2>
+
+                <p>Ajoutons des <a href="https://fr.wikipedia.org/wiki/Police_de_caract%C3%A8res">polices</a> aux différents menus :</p>
+
+                <ul>
+                    <li>Allez sur une nouvelle ligne de la section <code>#menu</code></li>
+                    <li>ajoutez ensuite <code>:menu_font:</code> suivi du chemin relatif vers votre police (format ttf)</li>
+                    <li>fermez la ligne avec <code>:</code>.</li>
+                </ul>
+                <p> Vous pouvez également ajouter des images de fond au menus secondaires pour cela il faudra remplacer <code>:background:</code> par:</p>
+                <ul>
+                    <li><code>:options_font:</code></li>
+                    <li><code>:weapon_choice_font:</code></li>
+                    <li><code>:level_choice_font:</code></li>
+                    <li><code>:arena_font:</code></li>
+                </ul>
+                <p>Attention le remplacement ne se fait que sur <strong>un seul</strong> menu. Il faudra répéter l'operation pour chaque menu.</p>
+            </section>
+
+            <section id="visualfonts">
+                <h2>4. Visuels de polices</h2>
+
+                <p>Vous avez des polices, mais il faut désormais savoir de quelle couleur écrire dans les menus secondaires :</p>
+
+                <ul>
+                    <li><code>:options_text_r:, :options_text_g:, :options_text_b:</code> correspondent à la couleur du texte au format <a href="https://fr.wikipedia.org/wiki/Rouge-vert-bleu">RGB</a> pour les options, lorsque l'option n'est pas sélectionnée</li>
+                    <li><code>:selected_opt_r:, :selected_opt_g:, :selected_opt_b:</code> correspondent à la couleur du texte pour les options, lorsque l'option est sélectionnée</li>
+                    <li><code>:level_select_text_r:, :level_select_text_g:, :level_select_text_b:</code> correspondent à la couleur du texte pour la sélection de niveau, lorsque le niveau n'est pas sélectionné</li>
+                    <li><code>:selected_lvl_r:, :selected_lvl_g:, :selected_lvl_b:</code> correspondent à la couleur du texte pour la sélection de niveau, lorsque le niveau est sélectionné</li>
+                    <li><code>:arena_select_text_r:, :arena_select_text_g:, :arena_select_text_b:</code> correspondent à la couleur du texte pour la sélection d'arène, lorsque l'arène n'est pas sélectionnée</li>
+                    <li><code>:selected_arena_r:, :selected_arena_g:, :selected_arena_b:</code> correspondent à la couleur du texte pour la sélection d'arène, lorsque l'arène est sélectionnée</li>
+                    <li><code>:weapon_select_text_r:, :weapon_select_text_g:, :weapon_select_text_b:</code> correspondent à la couleur du texte pour la sélection d'arme</li>
+                </ul>
+
+                <p>Vous pouvez également ajouter un contour au texte. La couleur du contour s'écrit au format RGB :</p>
+
+                <ul>
+                    <li><code>:options_text_or:, :options_text_og:, :options_text_ob:</code> pour les options non sélectionnées</li>
+                    <li><code>:selected_opt_or:, :selected_opt_og:, :selected_opt_ob:</code> pour l'option sélectionnée</li>
+                    <li><code>:level_select_text_or:, :level_select_text_og:, :level_select_text_ob:</code> pour les niveaux non sélectionnés</li>
+                    <li><code>:selected_lvl_or:, :selected_lvl_og:, :selected_lvl_ob:</code> pour le niveau sélectionné</li>
+                    <li><code>:arena_select_text_or:, :arena_select_text_og:, :arena_select_text_ob:</code> pour les arènes non sélectionnées</li>
+                    <li><code>:selected_arena_or:, :selected_arena_og:, :selected_arena_ob:</code> pour l'arène sélectionnée</li>
+                    <li><code>:weapon_select_text_or:, :weapon_select_text_og:, :weapon_select_text_ob:</code> pour la sélection d'arme</li>
+                </ul>
+
+                <p>Enfin, vous pouvez régler l'épaisseur du contour :</p>
+
+                <ul>
+                    <li><code>:options_text_o_size:</code> pour les options non sélectionnées</li>
+                    <li><code>:selected_opt_o_size:</code> pour l'option sélectionnée</li>
+                    <li><code>:level_select_text_o_size:</code> pour les niveaux non sélectionnés</li>
+                    <li><code>:selected_lvl_o_size:</code> pour le niveau sélectionné</li>
+                    <li><code>:weapon_select_text_o_size:</code> pour la sélection d'arme</li>
+                </ul>
+            </section>
+
+            <section id="buttons">
+                <h2>5. Création de boutons</h2>
+
+                <p>Terminons par ajouter des boutons pour accéder aux différents menus :</p>
+
+                <ul>
+                    <li>créez une nouvelle section <code>#menu_button:</code>.</li>
+                    <li>ajoutez la position du bouton en mettant respectivement <code>:x:</code> et <code>:y:</code> suivi des coordonnées.</li>
+                    <li>les positions x et y sont conçues pour du 1920x1080 mais s'adaptent en fonction de la taille de votre écran</li>
+                    <li>Ajoutez les couleurs en RGB avec les valeurs dans <code>:r:</code>, <code>:g:</code> et <code>:b:</code>.</li>
+                    <li>Les couleurs ci-dessus correspondent a celle du fond.</li>
+                    <li>Ajoutez ensuite la taille du bouton avec <code>:width:</code> et <code>:height:</code> suivi du nombre correspondant a la largeur ou la hauteur</li>
+                    <li>Ajoutez ensuite le texte que vous voulez avec <code>:text:</code> suivi de votre texte (attention avec la taille de votre bouton)</li>
+                    <li>Vous pouvez également modifier la scale de votre bouton avec <code>:scale:</code> suivi par le scaling que vous voulez mettre</li>
+                </ul>
+                <p>pour pouvoir intéragir avec le bouton vous allez devoir lui ajouter un id avec <code>:id:</code> voici les différentes possibilités</p>
+                <ul>
+                    <li><code>1</code> correspond au fait de choisir un niveau puis une arme et enfin de jouer.</li>
+                    <li><code>2</code> correspond au menu des options.</li>
+                    <li><code>3</code> correspond au fait de jouer une vidéo (lore, crédits...) il faut juste lui ajouter <code>#credits:</code> suivi du chemin vers la vidéo et de <code>:</code>.</li>
+                    <li><code>4</code> correspond au fait de suivre un lien (documentation, réseaux sociaux, etc...) mis dans le <code>:link:</code> du bouton.</li>
+                    <li><code>5</code> sert a quitter le jeu.</li>
+                </ul>
+            </section>
+
+            <hr>
+        </main>
+    </div>
+
+    <script src="../lang.js"></script>
+    <script src="../sidebar.js"></script>
+    <script src="../code.js"></script>
+
+</body>
+</html>

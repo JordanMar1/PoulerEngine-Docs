@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>POULER ENGINE - API</title>
+    <link rel="icon" type="image/png" href="assets/icon.png">
+    <link rel="stylesheet" href="../index.css">
+</head>
+<body>
+    <div class="layout">
+        <div id="sidebar-container"></div>
+        <main id="content">
+            <div class="language-selector">
+                <button id="languageToggle" class="language-toggle">
+                    <img src="https://flagcdn.com/fr.svg" alt="" id="currentFlag">
+                    <span id="currentLanguage">Français</span>
+                    <span class="arrow">⌄</span>
+                </button>
+                <div id="languageDropdown" class="language-dropdown">
+                    <button onclick="setLanguage('fr')" class="language-option"><img src="https://flagcdn.com/fr.svg" alt="Drapeau français"> Français</button>
+                    <button onclick="setLanguage('en')" class="language-option"><img src="https://flagcdn.com/gb.svg" alt="Drapeau britannique"> English</button>
+                </div>
+            </div>
+            <h1 id="title">API</h1>
+            <p>Le rôle de chaque classe du moteur, puis ses membres publics, classés par module.</p>
+            <hr>
+<section id="classes">
+<h2>1. Classes</h2>
+<p>Commençons par découvrir le rôle de chaque classe du moteur :</p>
+
+<section id="liste-cœur"><h3>Cœur</h3><ul>
+<li><a href="#gamecore"><code>GameCore</code></a> : Initialise le jeu et fait tourner la boucle principale. <em>(GameCore/GameCore.hpp)</em></li>
+<li><a href="#gamecontext"><code>GameContext</code></a> : Objets partagés entre les écrans et état courant du jeu. <em>(GameCore/GameContext.hpp)</em></li>
+<li><a href="#gamedata"><code>GameData</code></a> : Lit le fichier .wac et le découpe en blocs. <em>(GameData/GameData.hpp)</em></li>
+<li><a href="#window"><code>Window</code></a> : Fenêtre du jeu : plein écran et affichage des FPS. <em>(Window/Window.hpp)</em></li>
+<li><a href="#errorhandler"><code>ErrorHandler</code></a> : Analyse les arguments de lancement (fichier, mode debug). <em>(Error/ErrorHandler.hpp)</em></li>
+<li><a href="#error"><code>Error</code></a> : Regroupe les exceptions du moteur. <em>(Error/Error.hpp)</em></li>
+</ul></section><hr>
+<section id="liste-écrans"><h3>Écrans</h3><ul>
+<li><a href="#iscreen"><code>IScreen</code></a> : Interface de base de tous les écrans. <em>(GameCore/Screens/IScreen.hpp)</em></li>
+<li><a href="#menuscreen"><code>MenuScreen</code></a> : Menu principal. Hérite de <code>IScreen</code>. <em>(GameCore/Screens/MenuScreen.hpp)</em></li>
+<li><a href="#optionsscreen"><code>OptionsScreen</code></a> : Écran des options et des touches. Hérite de <code>IScreen</code>. <em>(GameCore/Screens/OptionsScreen.hpp)</em></li>
+<li><a href="#levelchoicescreen"><code>LevelChoiceScreen</code></a> : Sélection du niveau ou de l'arène. Hérite de <code>IScreen</code>. <em>(GameCore/Screens/LevelChoiceScreen.hpp)</em></li>
+<li><a href="#weaponchoicescreen"><code>WeaponChoiceScreen</code></a> : Sélection des armes. Hérite de <code>IScreen</code>. <em>(GameCore/Screens/WeaponChoiceScreen.hpp)</em></li>
+<li><a href="#gameplayscreen"><code>GameplayScreen</code></a> : Déroulement d'une partie. Hérite de <code>IScreen</code>. <em>(GameCore/Screens/GameplayScreen.hpp)</em></li>
+</ul></section><hr>
+<section id="liste-rendu"><h3>Rendu</h3><ul>
+<li><a href="#raycaster"><code>Raycaster</code></a> : Dessine le niveau par lancer de rayons, sur plusieurs threads. <em>(GameCore/Render/Raycaster.hpp)</em></li>
+<li><a href="#viewmanager"><code>ViewManager</code></a> : Choisit la vue SFML (menu ou pixels). <em>(GameCore/Views/ViewManager.hpp)</em></li>
+<li><a href="#camera"><code>Camera</code></a> : Position et orientation du point de vue. <em>(GameCore/Camera.hpp)</em></li>
+</ul></section><hr>
+<section id="liste-monde"><h3>Monde</h3><ul>
+<li><a href="#map"><code>Map</code></a> : Liste des niveaux et affichage de leur sélection. <em>(Map/map.hpp)</em></li>
+<li><a href="#mapcontent"><code>mapContent</code></a> : Contenu d'un niveau : grille, hauteurs, textures, musique. <em>(Map/mapContent.hpp)</em></li>
+<li><a href="#levelworld"><code>LevelWorld</code></a> : Gère la verticalité, les collisions et la ligne de vue. <em>(GameCore/World/LevelWorld.hpp)</em></li>
+<li><a href="#wall"><code>Wall</code></a> : Type de mur : texture, porte, destruction, sons. <em>(Wall/Wall.hpp)</em></li>
+<li><a href="#wallmanager"><code>WallManager</code></a> : Murs placés dans le niveau : collisions, portes, tirs. <em>(GameCore/Walls/WallManager.hpp)</em></li>
+</ul></section><hr>
+<section id="liste-personnages"><h3>Personnages</h3><ul>
+<li><a href="#player"><code>Player</code></a> : Statistiques et position du joueur. <em>(Player/Player.hpp)</em></li>
+<li><a href="#playercontroller"><code>PlayerController</code></a> : Contrôle du joueur et de la caméra. <em>(GameCore/Controller/PlayerController.hpp)</em></li>
+<li><a href="#enemy"><code>Enemy</code></a> : Type d'ennemi défini dans le .wac. <em>(Enemy/Enemy.hpp)</em></li>
+<li><a href="#enemymanager"><code>EnemyManager</code></a> : Ennemis du niveau : apparition, mise à jour, tirs, dessin. <em>(GameCore/Enemies/EnemyManager.hpp)</em></li>
+<li><a href="#arenadirector"><code>ArenaDirector</code></a> : Gère les vagues du mode arène. <em>(GameCore/ArenaDirector/ArenaDirector.hpp)</em></li>
+</ul></section><hr>
+<section id="liste-armes-et-hud"><h3>Armes et HUD</h3><ul>
+<li><a href="#weapon"><code>Weapon</code></a> : Une arme : munitions, tir, rechargement, animations. <em>(Weapons/Weapon.hpp)</em></li>
+<li><a href="#weaponinventory"><code>WeaponInventory</code></a> : Armes disponibles, sélectionnées et équipée. <em>(GameCore/Inventory/WeaponInventory.hpp)</em></li>
+<li><a href="#interfaceitems"><code>InterfaceItems</code></a> : Affichage en jeu (vie, endurance, munitions). <em>(InterfaceItems/InterfaceItems.hpp)</em></li>
+<li><a href="#head"><code>Head</code></a> : Tête du personnage selon la vie restante. <em>(Head/Head.hpp)</em></li>
+</ul></section><hr>
+<section id="liste-menus-et-réglages"><h3>Menus et réglages</h3><ul>
+<li><a href="#menu"><code>Menu</code></a> : Fonds, polices, couleurs, musiques et boutons. <em>(Menu/Menu.hpp)</em></li>
+<li><a href="#menubutton"><code>MenuButton</code></a> : Un bouton du menu. <em>(Menu/MenuButton.hpp)</em></li>
+<li><a href="#binds"><code>Binds</code></a> : Touches configurables, sauvegardées dans binds.cfg. <em>(Binds/Binds.hpp)</em></li>
+<li><a href="#settings"><code>Settings</code></a> : FPS, volumes et sensibilité, dans settings.cfg. <em>(Settings/Settings.hpp)</em></li>
+</ul></section><hr>
+<section id="liste-médias-et-services"><h3>Médias et services</h3><ul>
+<li><a href="#videoplayer"><code>VideoPlayer</code></a> : Lit une vidéo avec son audio. Hérite de <code>sf::SoundStream</code>. <em>(Credits/Credits.hpp)</em></li>
+<li><a href="#cutsceneplayer"><code>CutscenePlayer</code></a> : Joue une cinématique. <em>(GameCore/PlayVideo/CutscenePlayer.hpp)</em></li>
+<li><a href="#fpscounter"><code>FpsCounter</code></a> : Mesure les FPS lissés. <em>(GameCore/FPS/FpsCounter.hpp)</em></li>
+<li><a href="#discord"><code>Discord</code></a> : Présence Discord. <em>(Discord/Discord.hpp)</em></li>
+<li><a href="#steam"><code>Steam</code></a> : Intégration Steamworks. <em>(GameCore/steamworks/steam.hpp)</em></li>
+</ul></section>
+
+
+</section>
+<hr>
+<section id="functions">
+<h2>2. Fonctions</h2>
+<p>Passons maintenant aux fonctions de chaque classe, rangées par module :</p>
+
+<section id="cœur"><h3>Cœur</h3>
+<h4 id="gamecore">GameCore</h4><p>Initialise le jeu et fait tourner la boucle principale. Déclaré dans <code>src/GameCore/GameCore.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>GameCore(const GameData&amp; gamedata, bool isDebug);</code></li>
+    <li><code>~GameCore();</code></li>
+    <li><code>void run(bool isDebug);</code></li>
+</ul>
+<h4 id="gamecontext">GameContext</h4><p>Objets partagés entre les écrans et état courant du jeu. Déclaré dans <code>src/GameCore/GameContext.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>GameContext(Window&amp; w, Menu&amp; m, Binds&amp; b, Map&amp; mp, Discord&amp; d, FpsCounter&amp; f, WeaponInventory&amp; wi);</code></li>
+    <li><code>Window&amp; window;</code></li>
+    <li><code>Menu&amp; menu;</code></li>
+    <li><code>Binds&amp; binds;</code></li>
+    <li><code>Map&amp; map;</code></li>
+    <li><code>Discord&amp; discord;</code></li>
+    <li><code>FpsCounter&amp; fps;</code></li>
+    <li><code>WeaponInventory&amp; weapons;</code></li>
+    <li><code>GameState state = GameState::Menu;</code></li>
+    <li><code>int chosenLevel = 0;</code></li>
+</ul>
+<h4 id="gamedata">GameData</h4><p>Lit le fichier .wac et le découpe en blocs. Déclaré dans <code>src/GameData/GameData.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>GameData(std::string filepath);</code></li>
+    <li><code>~GameData();</code></li>
+    <li><code>const std::vector&lt;std::vector&lt;std::string&gt;&gt; getGameArray() const;</code></li>
+</ul>
+<h4 id="window">Window</h4><p>Fenêtre du jeu : plein écran et affichage des FPS. Déclaré dans <code>src/Window/Window.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>Window();</code></li>
+    <li><code>Window(std::vector&lt;std::string&gt; content, bool isDebug, Binds binds);</code></li>
+    <li><code>Window(GameData gameData, bool isDebug);</code></li>
+    <li><code>~Window();</code></li>
+    <li><code>sf::RenderWindow&amp; getWindow();</code></li>
+    <li><code>const sf::RenderWindow&amp; getWindow() const;</code></li>
+    <li><code>const bool getFps() const;</code></li>
+    <li><code>void toggleFullscreen(bool isDebug);</code></li>
+    <li><code>void toggleFps(bool isDebug);</code></li>
+</ul>
+<h4 id="errorhandler">ErrorHandler</h4><p>Analyse les arguments de lancement (fichier, mode debug). Déclaré dans <code>src/Error/ErrorHandler.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>ErrorHandler(int argc, char* argv[]);</code></li>
+    <li><code>~ErrorHandler();</code></li>
+    <li><code>const std::string getFilepath() const;</code></li>
+    <li><code>bool getDebug() const;</code></li>
+</ul>
+<h4 id="error">Error</h4><p>Regroupe les exceptions du moteur. Déclaré dans <code>src/Error/Error.hpp</code>.</p>
+</section><hr>
+<section id="écrans"><h3>Écrans</h3>
+<h4 id="iscreen">IScreen</h4><p>Interface de base de tous les écrans. Déclaré dans <code>src/GameCore/Screens/IScreen.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>explicit IScreen(GameContext&amp; ctx);</code></li>
+    <li><code>virtual ~IScreen() = default;</code></li>
+    <li><code>virtual void run(bool isDebug, Steam&amp; st, bool isArena = false) = 0;</code></li>
+</ul>
+<h4 id="menuscreen">MenuScreen</h4><p>Menu principal. Déclaré dans <code>src/GameCore/Screens/MenuScreen.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>using IScreen::IScreen;</code></li>
+    <li><code>void run(bool isDebug, Steam&amp; st, bool isArena) override;</code></li>
+</ul>
+<h4 id="optionsscreen">OptionsScreen</h4><p>Écran des options et des touches. Déclaré dans <code>src/GameCore/Screens/OptionsScreen.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>OptionsScreen(GameContext&amp; ctx, std::function&lt;void()&gt; onSettingsChanged);</code></li>
+    <li><code>void run(bool isDebug, Steam&amp; st, bool isArena) override;</code></li>
+</ul>
+<h4 id="levelchoicescreen">LevelChoiceScreen</h4><p>Sélection du niveau ou de l'arène. Déclaré dans <code>src/GameCore/Screens/LevelChoiceScreen.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>using IScreen::IScreen;</code></li>
+    <li><code>void run(bool isDebug, Steam&amp; st, bool isArena) override;</code></li>
+    <li><code>bool _arenaValue = false;</code></li>
+</ul>
+<h4 id="weaponchoicescreen">WeaponChoiceScreen</h4><p>Sélection des armes. Déclaré dans <code>src/GameCore/Screens/WeaponChoiceScreen.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>WeaponChoiceScreen(GameContext&amp; ctx, PlayerController&amp; player);</code></li>
+    <li><code>void run(bool isDebug, Steam&amp; st, bool isArena) override;</code></li>
+</ul>
+<h4 id="gameplayscreen">GameplayScreen</h4><p>Déroulement d'une partie. Déclaré dans <code>src/GameCore/Screens/GameplayScreen.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>GameplayScreen(GameContext&amp; ctx, PlayerController&amp; player, EnemyManager&amp; enemies, WallManager&amp; walls, LevelWorld&amp; world, Raycaster&amp; raycaster, InterfaceItems&amp; hud);</code></li>
+    <li><code>void run(bool isDebug, Steam&amp; st, bool isArena) override;</code></li>
+    <li><code>void setHeads(const std::vector&lt;Head&gt;* heads);</code></li>
+    <li><code>std::optional&lt;bool&gt; play(bool isDebug, Steam&amp; st, bool isArena);</code></li>
+</ul>
+</section><hr>
+<section id="rendu"><h3>Rendu</h3>
+<h4 id="raycaster">Raycaster</h4><p>Dessine le niveau par lancer de rayons, sur plusieurs threads. Déclaré dans <code>src/GameCore/Render/Raycaster.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>Raycaster() = default;</code></li>
+    <li><code>~Raycaster();</code></li>
+    <li><code>void render(sf::RenderWindow&amp; window, mapContent&amp; level, const Camera&amp; cam, const LevelWorld&amp; world, const WallManager&amp; walls);</code></li>
+    <li><code>const std::vector&lt;float&gt;&amp; depth() const;</code></li>
+    <li><code>float lintelClipY(int col, float dist) const;</code></li>
+</ul>
+<h4 id="viewmanager">ViewManager</h4><p>Choisit la vue SFML (menu ou pixels). Déclaré dans <code>src/GameCore/Views/ViewManager.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>static void applyMenuView(sf::RenderWindow&amp; win);</code></li>
+    <li><code>static void applyPixelView(sf::RenderWindow&amp; win);</code></li>
+</ul>
+<h4 id="camera">Camera</h4><p>Position et orientation du point de vue. Déclaré dans <code>src/GameCore/Camera.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>float x = 0.f;</code></li>
+    <li><code>float y = 0.f;</code></li>
+    <li><code>float posX = 0.f;</code></li>
+    <li><code>float posY = 0.f;</code></li>
+    <li><code>float angle = 0.f;</code></li>
+    <li><code>float pitch = 0.f;</code></li>
+    <li><code>float leanOffset = 0.f;</code></li>
+    <li><code>float rollSlope = 0.f;</code></li>
+    <li><code>float eyeDrop = 0.f;</code></li>
+</ul>
+</section><hr>
+<section id="monde"><h3>Monde</h3>
+<h4 id="map">Map</h4><p>Liste des niveaux et affichage de leur sélection. Déclaré dans <code>src/Map/map.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>Map();</code></li>
+    <li><code>~Map();</code></li>
+    <li><code>void pushMap(std::vector&lt;std::string&gt; content, bool isDebug);</code></li>
+    <li><code>mapContent&amp; getMap(int id);</code></li>
+    <li><code>void displayMaps(bool isDebug, int choosedLevel, sf::RenderWindow&amp; win, sf::Font font, sf::Color color, sf::Color ol, float osize, sf::Color sColor, sf::Color sBColor, float sBColorS, bool arena);</code></li>
+    <li><code>int getNbLvl() const;</code></li>
+</ul>
+<h4 id="mapcontent">mapContent</h4><p>Contenu d'un niveau : grille, hauteurs, textures, musique. Déclaré dans <code>src/Map/mapContent.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>mapContent(std::vector&lt;std::string&gt;, bool isDebug);</code></li>
+    <li><code>~mapContent() = default;</code></li>
+    <li><code>mapContent(mapContent&amp;&amp;) noexcept = default;</code></li>
+    <li><code>mapContent&amp; operator=(mapContent&amp;&amp;) noexcept = default;</code></li>
+    <li><code>std::string _name;</code></li>
+    <li><code>std::vector&lt;std::string&gt; _mapArray;</code></li>
+    <li><code>std::vector&lt;std::vector&lt;int&gt;&gt; _Heatmap;</code></li>
+    <li><code>std::vector&lt;TexEntry&gt; _skyboxes;</code></li>
+    <li><code>std::vector&lt;TexEntry&gt; _floors;</code></li>
+    <li><code>std::optional&lt;std::string&gt; _begCutsc;</code></li>
+    <li><code>std::optional&lt;std::string&gt; _endCutsc;</code></li>
+    <li><code>std::optional&lt;std::string&gt; _deathCutsc;</code></li>
+    <li><code>std::optional&lt;bool&gt; _arena;</code></li>
+    <li><code>float _stairSize = 5.0f;</code></li>
+    <li><code>int _maxStepUp = 2;</code></li>
+    <li><code>void playMusic();</code></li>
+    <li><code>void setMusicVol(int vol);</code></li>
+    <li><code>void stopMusic();</code></li>
+    <li><code>sf::Image makeSeamless(const sf::Image&amp; src, float blendFrac = 0.2f);</code></li>
+    <li><code>static const TexEntry* findTex(const std::vector&lt;TexEntry&gt;&amp; v, int row);</code></li>
+    <li><code>const TexEntry* findSkybox(int row) const;</code></li>
+    <li><code>const TexEntry* findFloor(int row) const;</code></li>
+    <li><code>bool hasFloor() const;</code></li>
+</ul>
+<h4 id="levelworld">LevelWorld</h4><p>Gère la verticalité, les collisions et la ligne de vue. Déclaré dans <code>src/GameCore/World/LevelWorld.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>explicit LevelWorld(const WallManager&amp; walls);</code></li>
+    <li><code>void setLevel(const mapContent&amp; level);</code></li>
+    <li><code>const mapContent&amp; level() const;</code></li>
+    <li><code>int tileHeight(int mapX, int mapY) const;</code></li>
+    <li><code>bool canWalkTo(float x, float y, int playerHeight, float bodyHeight = 1.f) const;</code></li>
+    <li><code>float leanOffset(float px, float py, float angle, float want, float bodyHeight = 1.f) const;</code></li>
+    <li><code>float eyeHeight(float px, float py, float bodyHeight = 1.f) const;</code></li>
+    <li><code>bool canPassUnder(float x, float y, float eyeHeight) const;</code></li>
+    <li><code>bool isWalkable(float x, float y) const;</code></li>
+    <li><code>bool hasLineOfSight(float x0, float y0, float x1, float y1) const;</code></li>
+</ul>
+<h4 id="wall">Wall</h4><p>Type de mur : texture, porte, destruction, sons. Déclaré dans <code>src/Wall/Wall.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>Wall(const std::vector&lt;std::string&gt;&amp; content, bool isDebug);</code></li>
+    <li><code>char getChar() const;</code></li>
+    <li><code>bool isDefault() const;</code></li>
+    <li><code>bool isDestructible() const;</code></li>
+    <li><code>bool isDoor() const;</code></li>
+    <li><code>int getHp() const;</code></li>
+    <li><code>bool hasHitOverlay() const;</code></li>
+    <li><code>float getOpenDuration() const;</code></li>
+    <li><code>float getHitDuration() const;</code></li>
+    <li><code>float getBreakDuration() const;</code></li>
+    <li><code>float getTexWorldHeight() const;</code></li>
+    <li><code>float getHeight() const;</code></li>
+    <li><code>void setOpenDuration(float s);</code></li>
+    <li><code>void setHitDuration(float s);</code></li>
+    <li><code>void setBreakDuration(float s);</code></li>
+    <li><code>void setTexWorldHeight(float h);</code></li>
+    <li><code>void setHeight(float h);</code></li>
+    <li><code>WallFrame baseFrame() const;</code></li>
+    <li><code>WallFrame openFrame(float progress) const;</code></li>
+    <li><code>WallFrame hitFrame(float progress) const;</code></li>
+    <li><code>void playHit();</code></li>
+    <li><code>void playOpen();</code></li>
+    <li><code>void playBreak();</code></li>
+    <li><code>void setVolume(float v);</code></li>
+    <li><code>const std::vector&lt;sf::IntRect&gt;&amp; getTextCells() const;</code></li>
+    <li><code>const std::vector&lt;sf::IntRect&gt;&amp; getHitCells() const;</code></li>
+    <li><code>const std::optional&lt;sf::IntRect&gt;&amp; getClosedRect() const;</code></li>
+</ul>
+<h4 id="wallmanager">WallManager</h4><p>Murs placés dans le niveau : collisions, portes, tirs. Déclaré dans <code>src/GameCore/Walls/WallManager.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>static constexpr float USE_REACH = 1.5f;</code></li>
+    <li><code>void loadType(const std::vector&lt;std::string&gt;&amp; content, bool isDebug);</code></li>
+    <li><code>Wall* findType(char c) const;</code></li>
+    <li><code>Wall* findDefaultType() const;</code></li>
+    <li><code>void spawn(const std::vector&lt;std::string&gt;&amp; mapArray);</code></li>
+    <li><code>void update(float dt);</code></li>
+    <li><code>bool isSolidAt(int x, int y) const;</code></li>
+    <li><code>const Wall* frameAt(int x, int y, WallFrame&amp; base, WallFrame&amp; overlay, float&amp; overlayZ) const;</code></li>
+    <li><code>bool openDoorLintel(int x, int y, float&amp; limit) const;</code></li>
+    <li><code>bool fitsUnderLintel(int x, int y, float height) const;</code></li>
+    <li><code>const Wall* fillerType() const;</code></li>
+    <li><code>void use(const Camera&amp; cam, float reach = USE_REACH);</code></li>
+    <li><code>void shoot(float damage, float enemyDist, const Camera&amp; cam, float camHeight, float projScale);</code></li>
+    <li><code>bool castToSolid(const Camera&amp; cam, float maxDist, int&amp; tx, int&amp; ty, float&amp; dist) const;</code></li>
+    <li><code>bool findTargetDoor(const Camera&amp; cam, float maxDist, int&amp; tx, int&amp; ty) const;</code></li>
+    <li><code>void setVolume(int vol);</code></li>
+</ul>
+</section><hr>
+<section id="personnages"><h3>Personnages</h3>
+<h4 id="player">Player</h4><p>Statistiques et position du joueur. Déclaré dans <code>src/Player/Player.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>Player(std::vector&lt;std::string&gt; content, bool isDebug);</code></li>
+    <li><code>~Player();</code></li>
+    <li><code>int hp = 100;</code></li>
+    <li><code>int maxHp = 100;</code></li>
+    <li><code>double height = 1;</code></li>
+    <li><code>double crouchHeight = -1.3;</code></li>
+    <li><code>double speed = 12.0;</code></li>
+    <li><code>double sprintSpeed = 16.0;</code></li>
+    <li><code>double crouchSpeed = 10.0;</code></li>
+    <li><code>double staminaCooldown = 30.0;</code></li>
+    <li><code>double stamina = 100.0;</code></li>
+    <li><code>double maxStamina = 100.0;</code></li>
+    <li><code>double posX = 1.0;</code></li>
+    <li><code>double posY = 1.0;</code></li>
+    <li><code>double angle = 0.0;</code></li>
+    <li><code>float crouchTime = 0.15f;</code></li>
+    <li><code>double staminaConsumption = 25.0;</code></li>
+    <li><code>double staminaRecovery = 15.0;</code></li>
+    <li><code>bool exhausted = false;</code></li>
+    <li><code>double getPosX() const;</code></li>
+    <li><code>double getPosY() const;</code></li>
+    <li><code>double getAngle() const;</code></li>
+    <li><code>int maxWeapons = 2;</code></li>
+</ul>
+<h4 id="playercontroller">PlayerController</h4><p>Contrôle du joueur et de la caméra. Déclaré dans <code>src/GameCore/Controller/PlayerController.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>void load(const std::vector&lt;std::string&gt;&amp; content, bool isDebug);</code></li>
+    <li><code>void setup(const mapContent&amp; level);</code></li>
+    <li><code>void update(float dt, const LevelWorld&amp; world, Binds&amp; binds, sf::RenderWindow&amp; win);</code></li>
+    <li><code>Player&amp; player();</code></li>
+    <li><code>const Player&amp; player() const;</code></li>
+    <li><code>const Camera&amp; camera() const;</code></li>
+</ul>
+<h4 id="enemy">Enemy</h4><p>Type d'ennemi défini dans le .wac. Déclaré dans <code>src/Enemy/Enemy.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>Enemy(const std::vector&lt;std::string&gt;&amp; content, bool isDebug = false);</code></li>
+    <li><code>~Enemy() = default;</code></li>
+    <li><code>const sf::SoundBuffer* getShootBuffer() const;</code></li>
+    <li><code>const sf::SoundBuffer* getHitBuffer() const;</code></li>
+    <li><code>const sf::SoundBuffer* getDeathBuffer() const;</code></li>
+    <li><code>char getChar() const;</code></li>
+    <li><code>const std::string&amp; getName() const;</code></li>
+    <li><code>int getAmmo() const;</code></li>
+    <li><code>float getReloadTime() const;</code></li>
+    <li><code>float getReshootTime() const;</code></li>
+    <li><code>float getDist() const;</code></li>
+    <li><code>int getHp() const;</code></li>
+    <li><code>int getDmg() const;</code></li>
+    <li><code>float getSpeed() const;</code></li>
+    <li><code>float getAggroDist() const;</code></li>
+    <li><code>float getMinDist() const;</code></li>
+    <li><code>float getHeight() const;</code></li>
+    <li><code>float getRadius() const;</code></li>
+    <li><code>int getAccuracy() const;</code></li>
+    <li><code>float getAnimTime() const;</code></li>
+    <li><code>const sf::Texture&amp; getTexture() const;</code></li>
+    <li><code>bool hasTexture() const;</code></li>
+    <li><code>const std::vector&lt;std::pair&lt;int, int&gt;&gt;&amp; getShootAnim() const;</code></li>
+    <li><code>const std::vector&lt;std::pair&lt;int, int&gt;&gt;&amp; getReloadAnim() const;</code></li>
+    <li><code>sf::IntRect getFrame(const EnemyInstance&amp; e) const;</code></li>
+</ul>
+<h4 id="enemymanager">EnemyManager</h4><p>Ennemis du niveau : apparition, mise à jour, tirs, dessin. Déclaré dans <code>src/GameCore/Enemies/EnemyManager.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>void loadType(const std::vector&lt;std::string&gt;&amp; content, bool isDebug);</code></li>
+    <li><code>void spawn(const std::vector&lt;std::string&gt;&amp; mapArray);</code></li>
+    <li><code>void update(float dt, Player&amp; player, const LevelWorld&amp; world, const WallManager&amp; walls);</code></li>
+    <li><code>float shoot(float damage, const Camera&amp; cam, const LevelWorld&amp; world, sf::Vector2u winSize);</code></li>
+    <li><code>void draw(sf::RenderWindow&amp; window, const Camera&amp; cam, const Raycaster&amp; raycaster, const LevelWorld&amp; world);</code></li>
+    <li><code>void setVolume(int vol);</code></li>
+    <li><code>void spawnAt(std::size_t type, float x, float y, bool hunter = true);</code></li>
+    <li><code>std::size_t typeCount() const;</code></li>
+    <li><code>std::size_t aliveCount() const;</code></li>
+    <li><code>bool isOccupied(float x, float y) const;</code></li>
+    <li><code>void removeDead();</code></li>
+</ul>
+<h4 id="arenadirector">ArenaDirector</h4><p>Gère les vagues du mode arène. Déclaré dans <code>src/GameCore/ArenaDirector/ArenaDirector.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>void reset(const std::vector&lt;std::string&gt;&amp; map, const ArenaConfig&amp; cfg =;</code></li>
+    <li><code>);</code></li>
+    <li><code>bool update(float dt, EnemyManager&amp; enemies, float px, float py);</code></li>
+    <li><code>int wave() const;</code></li>
+    <li><code>bool hasSpawns() const;</code></li>
+</ul>
+</section><hr>
+<section id="armes-et-hud"><h3>Armes et HUD</h3>
+<h4 id="weapon">Weapon</h4><p>Une arme : munitions, tir, rechargement, animations. Déclaré dans <code>src/Weapons/Weapon.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>Weapon(const std::vector&lt;std::string&gt;&amp; block, bool isDebug);</code></li>
+    <li><code>~Weapon() = default;</code></li>
+    <li><code>void drawSelect(sf::RenderWindow&amp; win, int x, int y, sf::Color tint, bool isActual);</code></li>
+    <li><code>int getIconWidth() const;</code></li>
+    <li><code>int getIconHeight() const;</code></li>
+    <li><code>const std::string&amp; getName() const;</code></li>
+    <li><code>void resetAmmo();</code></li>
+    <li><code>void resetMag();</code></li>
+    <li><code>void setVolume(int vol);</code></li>
+    <li><code>int getAmmo() const;</code></li>
+    <li><code>int getMaxAmmo() const;</code></li>
+    <li><code>int getMag() const;</code></li>
+    <li><code>int getMaxMag() const;</code></li>
+    <li><code>void update(float dt);</code></li>
+    <li><code>void draw(sf::RenderWindow&amp; win);</code></li>
+    <li><code>bool shoot();</code></li>
+    <li><code>void reload();</code></li>
+    <li><code>void check();</code></li>
+    <li><code>float getDamage() const;</code></li>
+    <li><code>WeaponState getState() const;</code></li>
+</ul>
+<h4 id="weaponinventory">WeaponInventory</h4><p>Armes disponibles, sélectionnées et équipée. Déclaré dans <code>src/GameCore/Inventory/WeaponInventory.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>void add(std::unique_ptr&lt;Weapon&gt; weapon);</code></li>
+    <li><code>size_t size() const;</code></li>
+    <li><code>Weapon&amp; at(size_t i);</code></li>
+    <li><code>void toggleSelected(int idx, size_t maxWeapons);</code></li>
+    <li><code>bool isSelected(int idx) const;</code></li>
+    <li><code>Weapon* equipped();</code></li>
+    <li><code>void switchWeapon(int dir);</code></li>
+    <li><code>void selectSlot(int slot);</code></li>
+    <li><code>bool isSwitching() const;</code></li>
+    <li><code>void resetAll();</code></li>
+    <li><code>void setVolume(int vol);</code></li>
+    <li><code>void drawEquipped(sf::RenderWindow&amp; win);</code></li>
+</ul>
+<h4 id="interfaceitems">InterfaceItems</h4><p>Affichage en jeu (vie, endurance, munitions). Déclaré dans <code>src/InterfaceItems/InterfaceItems.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>void load(const std::vector&lt;std::vector&lt;std::string&gt;&gt;&amp; content, bool debug = true);</code></li>
+    <li><code>void triggerCheck(float duration = 3.f);</code></li>
+    <li><code>void render(sf::RenderWindow&amp; window, const HudStats&amp; stats, float dt);</code></li>
+</ul>
+<h4 id="head">Head</h4><p>Tête du personnage selon la vie restante. Déclaré dans <code>src/Head/Head.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>int x = 0;</code></li>
+    <li><code>int y = 0;</code></li>
+    <li><code>float scale = 1.f;</code></li>
+    <li><code>sf::Texture texture;</code></li>
+    <li><code>bool loaded = false;</code></li>
+    <li><code>std::vector&lt;std::pair&lt;int, HeadThreshold&gt;&gt; thresholds;</code></li>
+    <li><code>const HeadThreshold* getThreshold(int hpPercent) const;</code></li>
+    <li><code>void draw(sf::RenderTarget&amp; target, int hpPercent) const;</code></li>
+</ul>
+</section><hr>
+<section id="menus-et-réglages"><h3>Menus et réglages</h3>
+<h4 id="menu">Menu</h4><p>Fonds, polices, couleurs, musiques et boutons. Déclaré dans <code>src/Menu/Menu.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>Menu(std::vector&lt;std::string&gt;, bool isDebug);</code></li>
+    <li><code>~Menu();</code></li>
+    <li><code>void pushButton(std::vector&lt;std::string&gt; content, bool isDebug);</code></li>
+    <li><code>void playMusic(int ind);</code></li>
+    <li><code>void setMusicVol(int vol);</code></li>
+    <li><code>void stopMusic();</code></li>
+    <li><code>void drawImage(sf::RenderWindow&amp; win, int i);</code></li>
+    <li><code>void drawButtons(sf::RenderWindow&amp; win);</code></li>
+    <li><code>void drawFps(sf::RenderWindow&amp; win, bool isFps, int Fc);</code></li>
+    <li><code>int checkButtonClick(sf::RenderWindow&amp; win, sf::RectangleShape rect, int id, bool clicked);</code></li>
+    <li><code>int checkButtons(sf::RenderWindow&amp; win, bool clicked);</code></li>
+    <li><code>const sf::Font getFont(int ind, bool arenaValue = false) const;</code></li>
+    <li><code>const sf::Color getColor(int ind, bool arenaValue = false) const;</code></li>
+    <li><code>const sf::Color getBColor(int ind, bool arenaValue = false) const;</code></li>
+    <li><code>const float getBSize(int ind) const;</code></li>
+    <li><code>std::string getButtonLink(sf::RenderWindow&amp; win, bool clicked);</code></li>
+</ul>
+<h4 id="menubutton">MenuButton</h4><p>Un bouton du menu. Déclaré dans <code>src/Menu/MenuButton.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>sf::Vector2f _pos =;</code></li>
+    <li><code>sf::Vector2f _size =;</code></li>
+    <li><code>sf::Color _color = sf::Color::White;</code></li>
+    <li><code>sf::Color _textColor = sf::Color::Black;</code></li>
+    <li><code>std::string _text = "I HAVE NO TEXT SORRY";</code></li>
+    <li><code>std::string _link = "I AM A LINK AND NOT ZELDA";</code></li>
+    <li><code>int _textSize = 15;</code></li>
+    <li><code>int id = 1;</code></li>
+    <li><code>sf::Vector2f scale =;</code></li>
+</ul>
+<h4 id="binds">Binds</h4><p>Touches configurables, sauvegardées dans binds.cfg. Déclaré dans <code>src/Binds/Binds.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>Binds();</code></li>
+    <li><code>Set getPage();</code></li>
+    <li><code>void setPage(Set nPage);</code></li>
+    <li><code>void displayBinds(sf::RenderWindow&amp; win, const sf::Font&amp; font, sf::Color color, sf::Color ol, float osize, sf::Color sColor, sf::Color sOl, float sOsize);</code></li>
+    <li><code>void handleEvent(const sf::Event&amp; event, Discord&amp; discord);</code></li>
+    <li><code>void handleEvent(const sf::Event&amp; event, Discord&amp; discord, sf::RenderWindow&amp; win);</code></li>
+    <li><code>bool isRebinding() const;</code></li>
+    <li><code>void save(const std::string&amp; path = "binds.cfg") const;</code></li>
+    <li><code>void load(const std::string&amp; path = "binds.cfg");</code></li>
+    <li><code>sf::Keyboard::Key getKey(const std::string&amp; id) const;</code></li>
+    <li><code>sf::Mouse::Button getMouseButton(const std::string&amp; id) const;</code></li>
+    <li><code>sf::Mouse::Wheel getMouseWheel(const std::string&amp; id) const;</code></li>
+    <li><code>Settings&amp; getSettings();</code></li>
+    <li><code>float getVSens() const;</code></li>
+    <li><code>float getHSens() const;</code></li>
+    <li><code>int fps = 60;</code></li>
+    <li><code>unsigned int windowWidth = 1920;</code></li>
+    <li><code>unsigned int windowHeight = 1080;</code></li>
+</ul>
+<h4 id="settings">Settings</h4><p>FPS, volumes et sensibilité, dans settings.cfg. Déclaré dans <code>src/Settings/Settings.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>enum Id { Fps, Music, Sfx, SensH, InvertH, SensV, InvertV, Count };</code></li>
+    <li><code>Settings();</code></li>
+    <li><code>void load(const std::string&amp; path = "settings.cfg");</code></li>
+    <li><code>void save(const std::string&amp; path = "settings.cfg") const;</code></li>
+    <li><code>void handleEvent(const sf::Event&amp; event, sf::RenderWindow&amp; win);</code></li>
+    <li><code>void display(sf::RenderWindow&amp; win, const sf::Font&amp; font, sf::Color color, sf::Color ol, float osize, sf::Color sColor, sf::Color sOl, float sOsize) const;</code></li>
+    <li><code>bool consumeChanged();</code></li>
+    <li><code>int getFpsLimit() const;</code></li>
+    <li><code>float getMusicVolume() const;</code></li>
+    <li><code>float getSfxVolume() const;</code></li>
+    <li><code>float getSensX() const;</code></li>
+    <li><code>float getSensY() const;</code></li>
+</ul>
+</section><hr>
+<section id="médias-et-services"><h3>Médias et services</h3>
+<h4 id="videoplayer">VideoPlayer</h4><p>Lit une vidéo avec son audio. Déclaré dans <code>src/Credits/Credits.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>explicit VideoPlayer(const std::string&amp; path);</code></li>
+    <li><code>~VideoPlayer() override;</code></li>
+    <li><code>void start();</code></li>
+    <li><code>void update();</code></li>
+    <li><code>[[nodiscard]] bool finished() const;</code></li>
+    <li><code>[[nodiscard]] const sf::Texture&amp; texture() const;</code></li>
+    <li><code>[[nodiscard]] sf::Vector2u size() const;</code></li>
+</ul>
+<h4 id="cutsceneplayer">CutscenePlayer</h4><p>Joue une cinématique. Déclaré dans <code>src/GameCore/PlayVideo/CutscenePlayer.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>static void play(const std::string&amp; path, sf::RenderWindow&amp; win, Menu* menu, Steam st);</code></li>
+</ul>
+<h4 id="fpscounter">FpsCounter</h4><p>Mesure les FPS lissés. Déclaré dans <code>src/GameCore/FPS/FpsCounter.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>void reset();</code></li>
+    <li><code>void update();</code></li>
+    <li><code>float smoothed() const;</code></li>
+</ul>
+<h4 id="discord">Discord</h4><p>Présence Discord. Déclaré dans <code>src/Discord/Discord.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>void initDiscord();</code></li>
+    <li><code>void updatePresence(const char* details, const char* state);</code></li>
+    <li><code>void shutdownDiscord();</code></li>
+</ul>
+<h4 id="steam">Steam</h4><p>Intégration Steamworks. Déclaré dans <code>src/GameCore/steamworks/steam.hpp</code>.</p>
+<p>Voici ses membres publics :</p>
+<ul>
+    <li><code>bool init();</code></li>
+    <li><code>void update();</code></li>
+    <li><code>void shutdown();</code></li>
+    <li><code>void setStatus(const std::string&amp; st);</code></li>
+</ul>
+<h4 id="fonctions">Fonctions libres</h4><p><code>void openURL(const std::string&amp; url);
+HudStats buildHudStats(const Player&amp; player, Weapon* equipped);
+Head parseHeads(const std::vector&lt;std::string&gt;&amp; row, bool debug);</code></p></section>
+
+
+</section>
+<hr>
+        </main>
+    </div>
+    <script src="../lang.js"></script>
+    <script src="../sidebar.js"></script>
+    <script src="../code.js"></script>
+</body>
+</html>
