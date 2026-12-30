@@ -26,13 +26,21 @@ const sidebarHTML = `
             </li>
 
             <li class="nav-group">
-                <a href="${siteRoot.href}games/index.html">Création de Jeu</a>
+                <a href="${siteRoot.href}essentials/index.html">Création des Essentiels</a>
                 <ul class="subnav">
-                    <li><a href="${siteRoot.href}mods.html#setup">Configuration</a></li>
-                    <li><a href="${siteRoot.href}mods.html#game">Création du jeu</a></li>
+                    <li><a href="${siteRoot.href}essentials/index.html#program">Création de Programme</a></li>
+                    <li><a href="${siteRoot.href}essentials/index.html#menu">Création du Menu</a></li>
                 </ul>
             </li>
 
+            <a href="${siteRoot.href}game/index.html">Création du jeu</a>
+            <ul class="subnav">
+              <li><a href="${siteRoot.href}game/index.html#walls">Création de Murs</a></li>
+              <li><a href="${siteRoot.href}game/index.html#enemy">Création d'ennemi</a></li>
+              <li><a href="${siteRoot.href}game/index.html#weapon">Création d'arme</a></li>
+              <li><a href="${siteRoot.href}game/index.html#level">Création de Niveau</a></li>
+              <li><a href="${siteRoot.href}game/index.html#interface">Création d'objets d'interface</a></li>
+            </ul>
             <li class="nav-group">
                 <a href="${siteRoot.href}api.html">API</a>
                 <ul class="subnav">

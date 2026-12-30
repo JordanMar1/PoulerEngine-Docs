@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Création des éléments essentiels pour son jeu pouler engine">
+    <title>POULER ENGINE - Création des essentiels</title>
+
+    <link rel="icon" type="image/png" href="../assets/icon.png">
+    <link rel="stylesheet" href="../index.css">
+</head>
+
+<body>
+
+    <div class="layout">
+        <div id="sidebar-container"></div>
+
+        <main id="content">
+            <div class="language-selector">
+
+                <button id="languageToggle" class="language-toggle">
+                    <img src="https://flagcdn.com/fr.svg" alt="" id="currentFlag">
+                    <span id="currentLanguage">Français</span>
+                    <span class="arrow">⌄</span>
+                </button>
+
+                <div id="languageDropdown" class="language-dropdown">
+                    <button onclick="setLanguage('fr')" class="language-option">
+                        <img src="https://flagcdn.com/fr.svg" alt="Drapeau français">
+                        Français
+                    </button>
+
+                    <button onclick="setLanguage('en')" class="language-option">
+                        <img src="https://flagcdn.com/gb.svg" alt="Drapeau britannique">
+                        English
+                    </button>
+                </div>
+
+            </div>
+
+            <h1 id="title">Création des Essentiels</h1>
+
+            <p>Vous avez désormais installé le pouler engine si vous avez bien suivi le tutoriel d'<a href="../installation/index.html">installation</a> nous allons procéder a la création d'un fichier contenant les essentiels pour faire marcher le moteur</p>
+            <hr>
+
+            <section id="program">
+                <h2>Programme</h2>
+
+                <p>Commençons par créer le programme :</p>
+
+                <ul>
+                    <li>Créez le dossier <code>maps</code> s'il n'existe pas encore.</li>
+                    <li>Créez un fichier <code>game.wac</code> dans ce dossier.</li>
+                    <li>Écrivez-y <code>#program:</code> (<code>#</code> est le séparateur principal et <code>:</code> le séparateur secondaire).</li>
+                    <li><strong>Attention :</strong> chaque partie commence par le séparateur principal, et ses éléments sont séparés par le séparateur secondaire, sans espaces.</li>
+                    <li>Allez à la ligne et écrivez <code>:name:</code>.</li>
+                    <li>Écrivez ensuite le nom que vous avez choisi pour votre programme</li>
+                    <li>Allez encore à la ligne et écrivez <code>:icon:</code>.</li>
+                    <li>Sur la même ligne, ajoutez le <a href="https://fr.wiktionary.org/wiki/chemin_relatif">chemin relatif</a> vers l'image que vous avez choisie pour votre icone.</li>
+                </ul>
+            </section>
+
+            <section id="menu">
+                <h2>Menu</h2>
+
+                <p>Créons ensuite un menu :</p>
+
+                <ul>
+                    <li>Passez une ligne et écrivez <code>#menu:</code>.</li>
+                    <li>Passez encore une ligne puis écrivez <code>:background:</code>, ajoutez ensuite le chemin relatif vers l'image qui vous servira de fond</li>
+                    <li>Vous pouvez ajouter un fond aux menu d'options, de selection de niveaux et d'armes en recopiant et en remplaçant <code>background </code>par</li>
+                    <li><code>options</code>, <code>level_select</code> ou encore <code>weapon_select</code>.</li>
+                    <li>Enfin, ajoutez <code>:menu_font:</code> suivi du chemin relatif vers une font au format <code>ttf</code> et du séparateur secondaire</li>
+                    <li>Vous pouvez désormais compiler pour la première fois votre programme</li>
+                    <li>dans un terminal lancez <code>./launcher</code> puis <code>./poulerEngine </code> suivi du chemin relatif vers votre fichier</li>
+                    <li>vous devriez avoir votre image en plein écran, sinon un de vos chemin relatifs n'est pas bon</li>
+                    <li>Quittez le programme (<code>Alt + F4</code>)</li>
+                    <li>Bravo vous avez terminé les essentiels, sinon comparez avec le modèle et corrigez en fonction</li>
+                </ul>
+                <a
+                    href="../examples/essentials.wac"
+                    class="btn btn-primary"
+                    download
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                         viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <path d="m7 10 5 5 5-5"/>
+                        <path d="M12 15V3"/>
+                    </svg>
+                    Modèle
+                </a>
+            </section>
+
+            <hr>
+
+
+        </main>
+    </div>
+
+    <script src="../lang.js"></script>
+    <script src="../sidebar.js"></script>
+
+</body>
+</html>

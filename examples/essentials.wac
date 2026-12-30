@@ -1,0 +1,6 @@
+#program:
+:name:MY GAME:
+:icon:assets/icon.png:
+#menu:
+:background:assets/images/menu.png:
+:menu_font:assets/fonts/menu.ttf:
